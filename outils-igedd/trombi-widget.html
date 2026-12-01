@@ -260,7 +260,7 @@
 <div id="app" style="display:none">
   <div id="toolbar">
     <div>
-      <h1>Trombinoscope IGEDD — Inspecteurs</h1>
+      <h1>Trombinoscope des inspecteurs de l'IGEDD</h1>
       <div class="meta" id="meta"></div>
     </div>
     <div>
@@ -338,12 +338,12 @@ function personCard(p) {
   if (annee || p.numeroPromo) {
     const dateArrivee = annee ? (mois ? `${mois} ${annee}` : annee) : '';
     const label = p.numeroPromo
-      ? `Promo n°${p.numeroPromo}${dateArrivee ? ' — arrivée IGEDD : ' + dateArrivee : ''}`
+      ? `Promo n°${p.numeroPromo}${dateArrivee ? ', arrivée IGEDD : ' + dateArrivee : ''}`
       : `Promo (arrivée IGEDD) : ${dateArrivee}`;
     promoHtml = `<div class="promo">${escapeHtml(label)}</div>`;
   }
 
-  const corpsGrade = [p.corps, p.grade].filter(Boolean).join(' — ');
+  const corpsGrade = [p.corps, p.grade].filter(Boolean).join(', ');
   const corpsGradeHtml = corpsGrade ? `<div class="corpsgrade">${escapeHtml(corpsGrade)}</div>` : '';
 
   const comp = [p.c1, p.c2].filter(Boolean).join(' ; ');
@@ -449,7 +449,7 @@ function render(rows) {
   }).join('');
 
   document.getElementById('meta').textContent =
-    `${people.length} agents en poste, ${orderedSections.length} sections/implantations — généré en direct depuis Grist le ${new Date().toLocaleDateString('fr-FR')}`;
+    `${people.length} agents en poste, ${orderedSections.length} sections/implantations, généré en direct depuis Grist le ${new Date().toLocaleDateString('fr-FR')}`;
 }
 
 grist.ready({
@@ -508,12 +508,12 @@ function ficheContentHtml(p) {
   if (annee || p.numeroPromo) {
     const dateArrivee = annee ? (mois ? `${mois} ${annee}` : annee) : '';
     const label = p.numeroPromo
-      ? `Promo n°${p.numeroPromo}${dateArrivee ? ' — arrivée IGEDD : ' + dateArrivee : ''}`
+      ? `Promo n°${p.numeroPromo}${dateArrivee ? ', arrivée IGEDD : ' + dateArrivee : ''}`
       : `Promo (arrivée IGEDD) : ${dateArrivee}`;
     promoHtml = `<div class="fiche-row"><span class="label">Arrivée</span>${escapeHtml(label)}</div>`;
   }
 
-  const corpsGrade = [p.corps, p.grade].filter(Boolean).join(' — ');
+  const corpsGrade = [p.corps, p.grade].filter(Boolean).join(', ');
   const corpsGradeHtml = corpsGrade ? `<div class="fiche-row"><span class="label">Corps / grade</span>${escapeHtml(corpsGrade)}</div>` : '';
 
   const compHtml = (p.c1 || p.c2)
@@ -555,7 +555,7 @@ function ficheContentHtml(p) {
 // partir des données déjà présentes côté widget (aucune vue Grist liée n'est
 // nécessaire). NB : un test en direct a montré qu'un widget personnalisé ne
 // peut pas être choisi comme source "Sélectionner par" dans cette instance
-// Grist — une vue Fiche liée n'était donc pas possible ; les deux appels
+// Grist : une vue Fiche liée n'était donc pas possible ; les deux appels
 // ci-dessous restent en complément, au cas où, mais sans effet visible garanti.
 window.__openFiche = function (rowId) {
   if (!rowId) return;

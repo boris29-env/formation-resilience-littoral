@@ -3,674 +3,886 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Déclaration annuelle de compétences — IGEDD</title>
+<title>Déclaration annuelle de compétences, IGEDD</title>
 <script src="https://grist.numerique.gouv.fr/grist-plugin-api.js"></script>
 <style>
 :root{
-  --bleu:#000091; --bleu-clair:#e3e3fd; --rouge:#e1000f; --gris:#666; --gris-clair:#f6f6f6;
-  --bord:#ddd; --vert:#18753c; --vert-clair:#b8fec9; --orange:#b34000; --orange-clair:#ffe9e6;
-  --texte:#161616;
+  --bleu:#000091; --bleu-2:#1212ff; --bleu-clair:#e3e3fd; --bleu-voile:#f4f4fd;
+  --rouge:#e1000f; --vert:#18753c; --vert-clair:#b8fec9; --orange:#b34000; --orange-clair:#ffe9e6;
+  --texte:#161616; --gris:#5f5f6b; --gris-2:#8a8a96; --gris-clair:#f6f6f6; --bord:#e1e1e8;
 }
 *{box-sizing:border-box}
+html,body{height:100%}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-     font-size:14px;line-height:1.5;color:var(--texte);background:#fff}
-h1{font-size:19px;margin:0 0 2px}
-h2{font-size:15px;margin:0;text-transform:uppercase;letter-spacing:.04em}
-.wrap{padding:14px 16px 90px}
-#bandeau{border-bottom:3px solid var(--bleu);padding-bottom:10px;margin-bottom:14px;
-         display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-#identite .sous{color:var(--gris);font-size:13px}
-.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:600}
+     font-size:14px;line-height:1.45;color:var(--texte);background:#fff;
+     display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+[hidden]{display:none !important}
+
+/* ---------- en-tête ---------- */
+#tete{flex:0 0 auto;padding:12px 16px 10px;border-bottom:1px solid var(--bord)}
+#tete .ligne{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+#nom{font-size:18px;font-weight:700;margin:0}
+#sous{color:var(--gris);font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600}
 .b-brouillon{background:var(--orange-clair);color:var(--orange)}
 .b-soumise{background:var(--vert-clair);color:var(--vert)}
 .b-validee{background:var(--bleu-clair);color:var(--bleu)}
 .b-neutre{background:var(--gris-clair);color:var(--gris)}
-section{margin-bottom:22px}
-.tete{display:flex;align-items:baseline;gap:10px;border-left:4px solid var(--bleu);
-      padding-left:9px;margin-bottom:4px}
-.tete .compte{font-size:13px;color:var(--gris);font-variant-numeric:tabular-nums}
-.tete .compte.ok{color:var(--vert);font-weight:600}
-.consigne{color:var(--gris);font-size:13px;margin:0 0 10px 13px}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
-.carte{border:1px solid var(--bord);border-radius:4px;padding:11px 12px;background:#fff;position:relative}
-.carte.vide{border-style:dashed;background:var(--gris-clair);display:flex;align-items:center;
-            justify-content:center;min-height:132px}
-.carte .rang{position:absolute;top:-9px;left:10px;background:var(--bleu);color:#fff;font-size:11px;
-             font-weight:700;padding:1px 7px;border-radius:3px}
-.chemin{font-size:11.5px;color:var(--gris);margin:4px 0 5px;line-height:1.35}
-.chemin b{color:var(--bleu);font-weight:600}
-.titre-comp{font-weight:600;font-size:14px;margin-bottom:5px}
-.desc{font-size:12px;color:var(--gris);max-height:46px;overflow:auto;margin-bottom:8px;
-      border-left:2px solid var(--bord);padding-left:7px}
-label{display:block;font-size:11.5px;font-weight:600;color:var(--gris);margin:7px 0 2px;
-      text-transform:uppercase;letter-spacing:.03em}
-select,input[type=text],textarea{width:100%;padding:5px 7px;border:1px solid var(--bord);
-      border-radius:3px;font:inherit;font-size:13px;background:#fff;color:var(--texte)}
-select:focus,input:focus,textarea:focus{outline:2px solid var(--bleu);outline-offset:0}
-textarea{resize:vertical;min-height:38px}
-button{font:inherit;cursor:pointer;border-radius:3px;border:1px solid transparent;padding:6px 13px}
-.btn-p{background:var(--bleu);color:#fff}
-.btn-p:hover{background:#1212ff}
-.btn-s{background:#fff;color:var(--bleu);border-color:var(--bleu)}
-.btn-s:hover{background:var(--bleu-clair)}
-.btn-d{background:none;color:var(--rouge);border:none;padding:2px 4px;font-size:12px;text-decoration:underline}
-.btn-x{position:absolute;top:7px;right:7px;background:none;border:none;color:var(--gris);
-       font-size:17px;line-height:1;padding:0 3px}
-.btn-x:hover{color:var(--rouge)}
-button:disabled{opacity:.45;cursor:not-allowed}
-#pied{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bord);
-      padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;
-      box-shadow:0 -2px 6px rgba(0,0,0,.06);flex-wrap:wrap}
-#etat{font-size:12.5px;color:var(--gris)}
+#maj{font-size:12px;color:var(--gris-2);text-align:right;margin-top:2px}
+#progression{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+.pas{display:flex;align-items:center;gap:4px}
+.pas .lib{font-size:11.5px;color:var(--gris);font-weight:600;letter-spacing:.02em;margin-right:2px}
+.pt{width:26px;height:8px;border-radius:4px;background:#e6e6ee;border:none;padding:0}
+.pt.choisie{background:linear-gradient(90deg,var(--bleu) 50%,#c9c9f3 50%)}
+.pt.complete{background:var(--bleu)}
+#prog-txt{font-size:12.5px;color:var(--gris)}
+#prog-txt b{color:var(--texte)}
+
+/* ---------- onglets (écrans étroits) ---------- */
+#onglets{display:none;flex:0 0 auto;border-bottom:1px solid var(--bord)}
+#onglets button{flex:1;background:none;border:none;border-bottom:3px solid transparent;padding:9px 6px;font-weight:600;color:var(--gris)}
+#onglets button[aria-selected="true"]{color:var(--bleu);border-bottom-color:var(--bleu)}
+
+/* ---------- corps à deux volets ---------- */
+#corps{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#explorer{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--bord)}
+#decl{min-height:0;overflow:auto;background:var(--bleu-voile);padding:14px 16px 24px}
+@media (max-width:760px){
+  #onglets{display:flex}
+  #corps{grid-template-columns:1fr}
+  #corps[data-vue="explorer"] #decl{display:none}
+  #corps[data-vue="decl"] #explorer{display:none}
+  #explorer{border-right:none}
+}
+
+/* ---------- explorateur ---------- */
+#outils{flex:0 0 auto;padding:12px 14px 8px;border-bottom:1px solid var(--bord);background:#fff}
+#zone-q{position:relative}
+#q{width:100%;padding:8px 32px 8px 32px;border:1px solid #c9c9d6;border-radius:6px;font:inherit;font-size:14px;background:#fff}
+#q:focus{outline:2px solid var(--bleu);outline-offset:0;border-color:var(--bleu)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+#zone-q .loupe{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--gris-2);pointer-events:none}
+#q-vider{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gris-2);font-size:18px;line-height:1;padding:2px 6px}
+#filtres{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.puce{border:1px solid #c9c9d6;background:#fff;border-radius:16px;padding:3px 11px;font-size:12.5px;color:var(--gris);white-space:nowrap}
+.puce[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.puce .n{font-variant-numeric:tabular-nums;opacity:.85}
+#infos-arbre{margin-left:auto;font-size:12px;color:var(--gris-2)}
+#arbre{flex:1 1 auto;min-height:0;overflow:auto;padding:6px 6px 30px}
+
+.n-ligne{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;background:none;border:none;
+         border-radius:6px;padding:5px 8px 5px calc(8px + var(--niv,0) * 18px);color:var(--texte)}
+.n-ligne:hover{background:#f1f1fa}
+.chev{flex:0 0 14px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--gris-2);transition:transform .15s}
+.chev svg{width:10px;height:10px}
+.ouvert > .n-ligne .chev{transform:rotate(90deg)}
+.n-txt{flex:1 1 auto;min-width:0}
+.n-lib{font-weight:500}
+.n-sous{display:block;font-size:12px;color:var(--gris-2);line-height:1.35}
+.n-droite{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin-left:8px}
+.n-nb{font-size:12px;color:var(--gris-2);font-variant-numeric:tabular-nums}
+.n-choix{background:var(--bleu);color:#fff;border-radius:10px;font-size:11px;font-weight:700;padding:0 7px;line-height:18px}
+.code{display:inline-block;min-width:24px;text-align:center;font-size:11px;font-weight:700;border-radius:4px;
+      padding:0 5px;margin-right:6px;line-height:18px;vertical-align:1px;background:#ececf4;color:#3a3a8c}
+.code.A{background:#fde8d7;color:#8a3b00}.code.B{background:#efe3fb;color:#5b2b8c}.code.C{background:#dff3fb;color:#00547a}
+.code.D{background:#e6e6e6;color:#3f3f3f}.code.E{background:#def5e5;color:#1b5e33}.code.F{background:#dce9fb;color:#1f4e9c}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px;line-height:16px}
+.tag-igedd{background:var(--bleu);color:#fff}
+.tag-new{background:#fff1c2;color:#7a5800}
+
+/* niveaux de l'arbre */
+.t-nature > .n-ligne{padding-top:9px;padding-bottom:9px;background:#fff;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--bord);border-radius:0}
+.t-nature > .n-ligne .n-lib{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--bleu)}
+.t-nature + .t-nature{margin-top:6px}
+.t-racine > .n-ligne .n-lib,.t-groupe > .n-ligne .n-lib{font-weight:600}
+.etat-nature{font-size:12px;font-weight:600;border-radius:10px;padding:0 8px;line-height:18px;background:#ececf4;color:var(--gris)}
+.etat-nature.plein{background:var(--vert-clair);color:var(--vert)}
+
+/* feuilles */
+.t-comp > .n-ligne{align-items:flex-start;padding-top:6px;padding-bottom:6px}
+.case{flex:0 0 18px;height:18px;margin-top:1px;border:2px solid #9a9aad;border-radius:4px;background:#fff;position:relative}
+.prise > .n-ligne{background:#ececfb}
+.prise > .n-ligne .case{background:var(--bleu);border-color:var(--bleu)}
+.prise > .n-ligne .case::after{content:'';position:absolute;left:4px;top:0px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.n-desc{display:block;font-size:12px;color:var(--gris);line-height:1.38;margin-top:1px;
+        overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.n-slot{font-size:11px;font-weight:700;color:var(--bleu);white-space:nowrap}
+mark{background:#fff3a0;color:inherit;padding:0 1px;border-radius:2px}
+.eclair > .n-ligne{animation:eclair 1.6s ease-out}
+@keyframes eclair{0%{background:#ffe58a}100%{background:#ececfb}}
+.vide-arbre{padding:28px 18px;text-align:center;color:var(--gris)}
+.plus-arbre{padding:10px 18px;font-size:12.5px;color:var(--gris);text-align:center}
+
+/* ---------- volet déclaration ---------- */
+.intro{background:#fff;border:1px solid var(--bord);border-left:4px solid var(--bleu);border-radius:6px;padding:10px 12px 10px 14px;margin-bottom:14px;font-size:13px;position:relative}
+.intro ol{margin:4px 0 0;padding-left:18px}
+.intro li{margin:2px 0}
+.intro .fermer{position:absolute;top:4px;right:6px;background:none;border:none;color:var(--gris-2);font-size:18px;line-height:1}
+.bloc{margin-bottom:18px}
+.bloc-tete{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.bloc-tete h2{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.04em;color:var(--bleu)}
+.compte{font-size:12.5px;font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums;margin-left:auto}
+.compte.ok{color:var(--vert)}
+.consigne{font-size:12.5px;color:var(--gris);margin:0 0 8px}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:8px;padding:10px 12px 11px;margin-bottom:9px;position:relative;box-shadow:0 1px 2px rgba(0,0,40,.04)}
+.carte.a-qualifier{border-left:4px solid #f3b27a}
+.carte.complete{border-left:4px solid var(--vert)}
+.carte.alerte-vive{animation:vibre .5s}
+@keyframes vibre{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.c-haut{display:flex;align-items:flex-start;gap:8px}
+.c-rang{flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;background:var(--bleu);border-radius:4px;padding:1px 6px;margin-top:2px}
+.c-titre{flex:1 1 auto;font-weight:600;font-size:14px;line-height:1.35}
+.c-retirer{flex:0 0 auto;background:none;border:none;color:var(--gris-2);font-size:19px;line-height:1;padding:0 4px;margin:-2px -4px 0 0}
+.c-retirer:hover{color:var(--rouge)}
+.c-chemin{font-size:11.5px;color:var(--gris-2);margin:3px 0 0 0;line-height:1.35}
+.c-chemin button{background:none;border:none;padding:0;color:var(--bleu);text-decoration:underline;font-size:11.5px}
+.c-etiq{display:flex;align-items:center;font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.03em;margin:9px 0 4px}
+.segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #c9c9d6;border-radius:6px;overflow:hidden}
+.segments button{border:none;border-left:1px solid #c9c9d6;background:#fff;padding:5px 3px 4px;line-height:1.15}
+.segments button:first-child{border-left:none}
+.segments button .chiffre{display:block;font-weight:700;font-size:13px}
+.segments button .mot{display:block;font-size:10.5px;color:var(--gris)}
+.segments button:hover{background:var(--bleu-voile)}
+.segments button[aria-pressed="true"]{background:var(--bleu);color:#fff}
+.segments button[aria-pressed="true"] .mot{color:#dcdcff}
+.pilules{display:flex;flex-wrap:wrap;gap:5px}
+.pilules button{border:1px solid #c9c9d6;background:#fff;border-radius:14px;padding:3px 10px;font-size:12px}
+.pilules button:hover{background:var(--bleu-voile)}
+.pilules button[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.c-prec-lien{background:none;border:none;padding:0;margin-top:8px;color:var(--bleu);font-size:12.5px;text-decoration:underline}
+textarea{width:100%;padding:6px 8px;border:1px solid #c9c9d6;border-radius:6px;font:inherit;font-size:13px;resize:vertical;min-height:40px;background:#fff}
+textarea:focus{outline:2px solid var(--bleu);outline-offset:0}
+.vide{border:2px dashed #c9c9d6;border-radius:8px;padding:12px;margin-bottom:9px;text-align:center;color:var(--gris);font-size:13px;background:rgba(255,255,255,.6)}
+.vide .rg{font-size:11px;font-weight:700;color:var(--gris-2);display:block;margin-bottom:2px}
+.vide button{margin-top:6px;border:1px solid var(--bleu);color:var(--bleu);background:#fff;border-radius:6px;padding:4px 12px;font-size:12.5px}
+.vide button:hover{background:var(--bleu-clair)}
+.conseil{background:#fff;border-left:4px solid var(--bleu);border-radius:6px;padding:9px 11px;margin:0 0 10px;font-size:12.5px;color:#333}
+.info-ok{background:#e6f6ea;border-left:4px solid var(--vert);border-radius:6px;padding:9px 11px;margin:0 0 12px;font-size:12.5px;color:#11502a}
+.info-bleu{background:var(--bleu-clair);border-left:4px solid var(--bleu);border-radius:6px;padding:9px 11px;margin:0 0 12px;font-size:12.5px}
+.alerte{background:var(--orange-clair);border-left:4px solid var(--orange);border-radius:6px;padding:9px 11px;margin:0 0 12px;font-size:12.5px}
+details.facultatif{background:#fff;border:1px solid var(--bord);border-radius:8px;padding:9px 12px}
+details.facultatif summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--bleu)}
+details.facultatif label{display:flex;align-items:center;font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.03em;margin:10px 0 4px}
+.sans-decl{background:#fff;border:1px solid var(--bord);border-radius:8px;padding:18px;text-align:center;color:var(--gris)}
+
+/* ---------- pied ---------- */
+#pied{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+      padding:9px 16px;border-top:1px solid var(--bord);background:#fff;box-shadow:0 -2px 6px rgba(0,0,40,.05)}
+#etat{font-size:12.5px;color:var(--gris);flex:1 1 220px}
 #etat.err{color:var(--rouge);font-weight:600}
 #etat.ok{color:var(--vert);font-weight:600}
-/* modale */
-#modale{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;
-        align-items:center;justify-content:center;padding:18px}
-#modale.on{display:flex}
-#boite{background:#fff;border-radius:5px;width:min(880px,100%);max-height:92vh;display:flex;
-       flex-direction:column;overflow:hidden}
-#boite header{padding:12px 16px;border-bottom:2px solid var(--bleu);display:flex;
-              justify-content:space-between;align-items:center}
-#filtres{padding:10px 16px;background:var(--gris-clair);border-bottom:1px solid var(--bord);
-         display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#filtres .plein{grid-column:1/-1}
-#liste{overflow:auto;flex:1;padding:4px 0}
-.item{padding:8px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer}
-.item:hover{background:var(--bleu-clair)}
-.item.pris{opacity:.4;cursor:not-allowed;background:#fafafa}
-.item .l{font-weight:600;font-size:13.5px}
-.item .c{font-size:11.5px;color:var(--gris)}
-.item .d{font-size:12px;color:#444;margin-top:2px}
-.item mark{background:#fff3a0;padding:0}
-.tag{display:inline-block;background:var(--bleu);color:#fff;font-size:10px;font-weight:700;
-     padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:1px;letter-spacing:.03em}
-.conseil{background:var(--bleu-clair);border-left:4px solid var(--bleu);padding:10px 12px;
-         margin-bottom:14px;font-size:13px}
-#compteur{padding:7px 16px;font-size:12px;color:var(--gris);border-top:1px solid var(--bord);
-          background:var(--gris-clair);display:flex;justify-content:space-between}
-.vide-msg{padding:26px 16px;text-align:center;color:var(--gris)}
-#chargement{padding:40px;text-align:center;color:var(--gris)}
-.alerte{background:var(--orange-clair);border-left:4px solid var(--orange);padding:10px 12px;
-        margin-bottom:14px;font-size:13px}
-/* infobulles */
-.aide{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
-      border-radius:50%;background:var(--bleu);color:#fff;font-size:10.5px;font-weight:700;
-      cursor:help;margin-left:5px;vertical-align:1px;position:relative;flex:0 0 auto;
-      font-family:Georgia,serif;font-style:italic;line-height:1}
-.aide:focus{outline:2px solid var(--bleu);outline-offset:2px}
-.aide::after{content:attr(data-aide);position:absolute;bottom:calc(100% + 8px);left:50%;
-      transform:translateX(calc(-50% + var(--dx,0px)));background:#161616;color:#fff;padding:9px 11px;border-radius:4px;
-      font:400 12.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-      font-style:normal;letter-spacing:0;text-transform:none;text-align:left;
-      width:330px;max-width:80vw;white-space:pre-line;opacity:0;visibility:hidden;
-      transition:opacity .12s;z-index:60;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-.aide::before{content:'';position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);
-      border:6px solid transparent;border-top-color:#161616;opacity:0;visibility:hidden;
-      transition:opacity .12s;z-index:60;pointer-events:none}
-.aide:hover::after,.aide:focus::after,.aide:hover::before,.aide:focus::before{opacity:1;visibility:visible}
-.aide.bas::after{bottom:auto;top:calc(100% + 8px)}
-.aide.bas::before{bottom:auto;top:calc(100% + 2px);border-top-color:transparent;border-bottom-color:#161616}
-.tete{position:relative}
-label{display:flex;align-items:center}
+.btn{border-radius:6px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.btn-s{background:#fff;color:var(--bleu);border:1px solid var(--bleu)}
+.btn-s:hover{background:var(--bleu-clair)}
+.btn-p{background:var(--bleu);color:#fff;border:1px solid var(--bleu)}
+.btn-p:hover{background:var(--bleu-2)}
+
+/* ---------- message flottant ---------- */
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);background:#161616;color:#fff;
+       padding:9px 14px;border-radius:8px;font-size:13px;max-width:min(520px,90vw);opacity:0;pointer-events:none;
+       transition:opacity .18s,transform .18s;z-index:80;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#toast button{background:none;border:none;color:#9fb4ff;text-decoration:underline;margin-left:8px;padding:0;font-size:13px}
+
+/* ---------- infobulles ---------- */
+.aide{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;
+      background:var(--bleu);color:#fff;font-size:10.5px;font-weight:700;cursor:help;margin-left:6px;position:relative;
+      flex:0 0 auto;font-family:Georgia,serif;font-style:italic;line-height:1;text-transform:none;letter-spacing:0}
+.aide::after{content:attr(data-aide);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(calc(-50% + var(--dx,0px)));
+      background:#161616;color:#fff;padding:9px 11px;border-radius:6px;font:400 12.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      text-align:left;width:320px;max-width:80vw;white-space:pre-line;opacity:0;visibility:hidden;transition:opacity .12s;z-index:90;pointer-events:none;
+      box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.aide:hover::after,.aide:focus::after{opacity:1;visibility:visible}
+#chargement{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--gris);z-index:100;padding:30px;text-align:center}
 </style>
 </head>
 <body>
 
 <div id="chargement">Chargement du référentiel de compétences…</div>
 
-<div class="wrap" id="app" hidden>
-
-  <div id="bandeau">
-    <div id="identite">
-      <h1 id="nom">—</h1>
-      <div class="sous" id="sous">—</div>
+<header id="tete">
+  <div class="ligne">
+    <div>
+      <h1 id="nom">…</h1>
+      <div id="sous">…</div>
     </div>
-    <div style="text-align:right">
-      <span class="badge b-neutre" id="statut">—</span>
-      <div class="sous" style="font-size:12px;color:var(--gris)" id="maj"></div>
+    <div>
+      <span class="badge b-neutre" id="statut">…</span>
+      <div id="maj"></div>
     </div>
   </div>
+  <div id="progression" aria-label="Avancement de la déclaration">
+    <div class="pas"><span class="lib">Transversales</span><span id="pts-T"></span></div>
+    <div class="pas"><span class="lib">Particulières</span><span id="pts-P"></span></div>
+    <span id="prog-txt"></span>
+  </div>
+</header>
 
-  <div id="alerte-zone"></div>
+<nav id="onglets" role="tablist">
+  <button role="tab" id="og-explorer" aria-selected="true">Parcourir le référentiel</button>
+  <button role="tab" id="og-decl" aria-selected="false">Ma déclaration <span id="og-n"></span></button>
+</nav>
 
-  <section>
-    <div class="tete">
-      <h2>Compétences transversales</h2><span id="aide-T"></span>
-      <span class="compte" id="cpt-T">0 / 3</span>
+<main id="corps" data-vue="explorer">
+  <section id="explorer" aria-label="Référentiel des compétences">
+    <div id="outils">
+      <div id="zone-q">
+        <span class="loupe" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+        </span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Rechercher une compétence : audit, inondation, négociation…" aria-label="Rechercher une compétence">
+        <button id="q-vider" title="Effacer la recherche" aria-label="Effacer la recherche" hidden>&times;</button>
+      </div>
+      <div id="filtres">
+        <button class="puce" data-f="tout" aria-pressed="true">Tout</button>
+        <button class="puce" data-f="T" aria-pressed="false">Transversales <span class="n" id="pf-T"></span></button>
+        <button class="puce" data-f="P" aria-pressed="false">Particulières <span class="n" id="pf-P"></span></button>
+        <button class="puce" data-f="mes" aria-pressed="false">Mes choix <span class="n" id="pf-mes"></span></button>
+        <span id="infos-arbre"></span>
+      </div>
     </div>
-    <p class="consigne">Pilotage, management et fonctions support. Trois compétences au plus, celles que vous exercez ou avez exercées de façon significative.</p>
-    <div class="grille" id="zone-T"></div>
+    <div id="arbre" role="tree" aria-label="Arborescence des compétences"></div>
   </section>
 
-  <section>
-    <div class="tete">
-      <h2>Compétences particulières</h2><span id="aide-P"></span>
-      <span class="compte" id="cpt-P">0 / 3</span>
-    </div>
-    <p class="consigne">Domaines sectoriels et techniques. Trois compétences au plus, celles qui caractérisent votre expertise propre.</p>
-    <div class="grille" id="zone-P"></div>
-  </section>
+  <section id="decl" aria-label="Ma déclaration"></section>
+</main>
 
-  <section>
-    <div class="tete"><h2>Projet professionnel</h2><span id="aide-projet"></span></div>
-    <p class="consigne">Facultatif. Orientation envisagée à l'issue de votre affectation, secteurs ou fonctions visés, appuis souhaités.</p>
-    <textarea id="projet" rows="3" placeholder="Ex. : direction d'établissement public dans le champ de l'eau et des risques, à horizon 2027."></textarea>
-    <label for="comm">Autres compétences ou observations<span id="aide-comm"></span></label>
-    <textarea id="comm" rows="2" placeholder="Compétence absente de la nomenclature, précision sur un parcours…"></textarea>
-  </section>
-
-</div>
-
-<div id="pied" hidden>
+<footer id="pied">
   <span id="etat"></span>
-  <span style="display:flex;gap:8px">
-    <button class="btn-s" id="b-enr">Enregistrer le brouillon</button><span id="aide-enr"></span>
-    <button class="btn-p" id="b-soum">Soumettre ma déclaration</button><span id="aide-soum"></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button class="btn btn-s" id="b-enr">Enregistrer le brouillon</button>
+    <button class="btn btn-p" id="b-soum">Soumettre ma déclaration</button>
   </span>
-</div>
+</footer>
 
-<div id="modale" role="dialog" aria-modal="true" aria-labelledby="m-titre">
-  <div id="boite">
-    <header>
-      <h2 id="m-titre">Choisir une compétence</h2><span id="aide-modale"></span>
-      <button class="btn-x" id="m-fermer" aria-label="Fermer">&times;</button>
-    </header>
-    <div id="filtres">
-      <div class="plein" style="display:flex;align-items:center;gap:6px"><input type="text" id="f-q" placeholder="Rechercher un mot dans les libellés et descriptions…" autocomplete="off"><span id="aide-q"></span></div>
-      <select id="f-racine"><option value="">Tous les secteurs et fonctions</option></select>
-      <select id="f-macro"><option value="">Toutes les macrocompétences</option></select>
-      <select id="f-coll" class="plein"><option value="">Toutes les compétences collectives</option></select>
-    </div>
-    <div id="liste"></div>
-    <div id="compteur"><span id="m-nb"></span><span id="m-aide">Cliquez sur une ligne pour la retenir.</span></div>
-  </div>
-</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
+/* Valeurs stockées : identiques à celles des listes de choix de Declaration_Competences. */
 const NIVEAUX = ['1 - Notions','2 - Mise en œuvre','3 - Maîtrise','4 - Expertise et référence'];
+const NIV_MOT = ['Notions','Mise en œuvre','Maîtrise','Expertise'];
 const APPETENCES = ["Souhaite l'approfondir","Souhaite la transmettre / former",
                     "Souhaite la valoriser en mobilité","Pas de souhait particulier"];
+const APP_MOT = ["L'approfondir","La transmettre, former","La valoriser en mobilité","Pas de souhait"];
 const MAX = 3;
+const NOM_NATURE = {T:'transversale', P:'particulière'};
 
-let REF = {racines:{}, macros:{}, colls:{}, comps:[], parCode:{}};
-let DECL = null;         // {id, fields}
-let INSPECTEURS = {}, CAMPAGNES = {};
-let SEL = {T:[], P:[]};  // slots : {compId, niveau, appetence, precision, rowId}
-let cible = null;        // {nature, index} en cours de choix
-let accesEcriture = true;
+let REF = {racines:{}, macros:{}, colls:{}, comps:[], parId:{}};
+let RACINES_ARBRE = [], NOEUDS = {}, FEUILLE = {};
+let DECL = null, INSPECTEURS = {}, CAMPAGNES = {};
+let SEL = {T:[], P:[]};                // {compId, niveau, appetence, precision, precOuverte}
+let UI = {filtre:'tout', q:'', ouverts:new Set(['n-T','n-P'])};
+let accesEcriture = true, modifie = false;
 
 /* ---------- utilitaires ---------- */
 const $ = s => document.querySelector(s);
-const el = (t,c,x) => { const e=document.createElement(t); if(c) e.className=c;
-                        if(x!==undefined) e.textContent=x; return e; };
-const sansAccent = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function aide(texte, bas){
-  const a = el('span', 'aide' + (bas ? ' bas' : ''), 'i');
-  a.setAttribute('data-aide', texte);
-  a.setAttribute('tabindex', '0');
-  a.setAttribute('role', 'note');
+const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x !== undefined) e.textContent = x; return e; };
+const sansAccent = s => (s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const cle = s => sansAccent(s).replace(/^[a-z]\d\s*-\s*/,'').replace(/[^a-z0-9]/g,'');
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const codeNature = c => (c.Nature === 'Transversale') ? 'T' : 'P';
+const CHEVRON = '<svg viewBox="0 0 10 10"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function colonnes(t){
+  if(!t || !t.id) return [];
+  const k = Object.keys(t).filter(x => x !== 'id');
+  return t.id.map((id, i) => { const o = {id}; k.forEach(x => o[x] = t[x][i]); return o; });
+}
+function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
+let toastTmr = null;
+function toast(msg, action){
+  const t = $('#toast'); t.innerHTML = ''; t.appendChild(document.createTextNode(msg));
+  if(action){ const b = el('button', null, action.lib); b.onclick = () => { t.classList.remove('on'); action.fn(); }; t.appendChild(b); }
+  t.classList.add('on'); clearTimeout(toastTmr); toastTmr = setTimeout(() => t.classList.remove('on'), 4200);
+}
+function aide(texte){
+  const a = el('span', 'aide', 'i');
+  a.setAttribute('data-aide', texte); a.setAttribute('tabindex', '0'); a.setAttribute('role', 'note');
   a.setAttribute('aria-label', 'Aide : ' + texte);
-  const recaler = ()=>{
-    const r = a.getBoundingClientRect();
-    const large = Math.min(330, window.innerWidth * 0.8);
-    const centre = r.left + r.width / 2;
-    const voulu = centre - large / 2;
-    const borne = Math.max(8, Math.min(voulu, window.innerWidth - large - 8));
+  const recaler = () => {
+    const r = a.getBoundingClientRect(), large = Math.min(320, window.innerWidth * 0.8);
+    const voulu = r.left + r.width/2 - large/2, borne = Math.max(8, Math.min(voulu, window.innerWidth - large - 8));
     a.style.setProperty('--dx', (borne - voulu) + 'px');
-    // bascule sous l'icône s'il n'y a pas la place au-dessus
-    a.classList.toggle('bas', bas || r.top < 190);
   };
-  a.addEventListener('mouseenter', recaler);
-  a.addEventListener('focus', recaler);
+  a.addEventListener('mouseenter', recaler); a.addEventListener('focus', recaler);
   return a;
 }
-const AIDE = {
-  transversales:
-    "Ce bloc réunit deux ensembles : le métier d'inspection générale propre à l'IGEDD (conduite de mission, audit, autorité environnementale, IGRH et comités de domaine, mandats, postures) et les fonctions de pilotage et de support de la nomenclature Comète.\n\nRetenez trois compétences que vous exercez ou avez exercées de façon significative, pas celles que vous aimeriez acquérir.",
-  particulieres:
-    "Domaines sectoriels et techniques issus de la nomenclature Comète du Cerema : eau, risques, littoral, mobilités, bâtiment, ouvrages d'art, énergie, numérique.\n\nRetenez ce qui caractérise votre expertise propre, celle que l'on vient chercher chez vous. Utilisez la recherche par mot-clé, la liste compte plus de mille entrées.",
-  niveau:
-    "1 - Notions : vous connaissez le sujet, vous savez dialoguer avec un spécialiste, vous ne produisez pas seul.\n2 - Mise en œuvre : vous exercez la compétence en équipe, avec un appui ou une supervision.\n3 - Maîtrise : vous exercez seul et en responsabilité, y compris sur des dossiers complexes.\n4 - Expertise et référence : on vous sollicite comme référent, vous formez, arbitrez ou faites doctrine.",
-  appetence:
-    "Ce que vous souhaitez faire de cette compétence, indépendamment de votre niveau.\n\nL'approfondir : vous voulez continuer à la développer.\nLa transmettre ou former : vous êtes prêt à l'enseigner ou à tutorer.\nLa valoriser en mobilité : vous souhaitez qu'elle pèse dans votre prochain poste.\nPas de souhait particulier : vous l'exercez sans projet attaché.\n\nC'est cette colonne qui rend la déclaration utile à l'accompagnement des parcours.",
-  precision:
-    "Facultatif. Une ou deux phrases suffisent : une réalisation marquante, un contexte, une période, un chiffre.\n\nExemple : « Coordination de la mission interinspections sur la gestion quantitative de l'eau, 2024-2025, avec le CGAAER. »",
-  projet:
-    "Facultatif mais déterminant. Décrivez l'orientation que vous envisagez à l'issue de votre affectation : type de fonction, secteur, échéance, appuis souhaités.\n\nCe champ n'est lu que par le secrétariat général dans le cadre de l'accompagnement des parcours.",
-  commentaire:
-    "Utilisez ce champ si une compétence que vous exercez ne figure pas dans la nomenclature, ou pour signaler un libellé mal formulé. Ces retours alimentent la mise à jour annuelle du référentiel.",
-  brouillon:
-    "Enregistre votre saisie sans la transmettre. Vous pouvez revenir la compléter autant de fois que nécessaire tant que la campagne est ouverte.",
-  soumettre:
-    "Transmet votre déclaration au secrétariat général. Les six compétences doivent être retenues et chacune qualifiée en niveau et en appétence.\n\nVous pourrez encore la modifier et la soumettre de nouveau tant que la campagne est ouverte.",
-  recherche:
-    "Tapez un ou plusieurs mots. La recherche ignore les accents et porte sur les libellés, les descriptions et l'arborescence.\n\nExemple : « risque inondation », « negociation », « audit interne ».",
-  cascade:
-    "Vous pouvez aussi parcourir la nomenclature de haut en bas : choisissez d'abord un secteur ou une fonction, puis une macrocompétence, puis une compétence collective. Les listes se réduisent à chaque étape.",
-  rang:
-    "L'ordre n'exprime aucune priorité. Il sert uniquement à identifier les trois emplacements."
-};
-const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function colonnes(t){ // {id:[], col:[]} -> [{id, ...}]
-  if(!t || !t.id) return [];
-  const keys = Object.keys(t).filter(k=>k!=='id');
-  return t.id.map((id,i)=>{ const o={id}; keys.forEach(k=>o[k]=t[k][i]); return o; });
-}
-
-function surligne(txt, q){
+function surligne(txt, mots){
   txt = txt || '';
-  const mots = sansAccent(q||'').split(/\s+/).filter(m=>m.length>=2);
   if(!mots.length) return esc(txt);
-  const src = sansAccent(txt);
-  const zones = [];
-  mots.forEach(m=>{ let i=0; while(true){ const p=src.indexOf(m,i); if(p<0) break;
-                    zones.push([p,p+m.length]); i=p+m.length; } });
+  const src = sansAccent(txt), zones = [];
+  mots.forEach(m => { let i = 0; for(;;){ const p = src.indexOf(m, i); if(p < 0) break; zones.push([p, p + m.length]); i = p + m.length; } });
   if(!zones.length) return esc(txt);
-  zones.sort((a,b)=>a[0]-b[0]);
-  const fus=[zones[0]];
-  for(let k=1;k<zones.length;k++){
-    const d=fus[fus.length-1];
-    if(zones[k][0] <= d[1]) d[1]=Math.max(d[1], zones[k][1]); else fus.push(zones[k]);
-  }
-  let out='', i=0;
-  fus.forEach(([a,b])=>{ out += esc(txt.slice(i,a)) + '<mark>' + esc(txt.slice(a,b)) + '</mark>'; i=b; });
+  zones.sort((a, b) => a[0] - b[0]);
+  const f = [zones[0]];
+  for(let k = 1; k < zones.length; k++){ const d = f[f.length-1]; if(zones[k][0] <= d[1]) d[1] = Math.max(d[1], zones[k][1]); else f.push(zones[k]); }
+  let out = '', i = 0;
+  f.forEach(([a, b]) => { out += esc(txt.slice(i, a)) + '<mark>' + esc(txt.slice(a, b)) + '</mark>'; i = b; });
   return out + esc(txt.slice(i));
 }
 
-/* ---------- chargement ---------- */
+const AIDE = {
+  niveau: "1 Notions : vous connaissez le sujet et savez dialoguer avec un spécialiste, sans produire seul.\n2 Mise en œuvre : vous exercez la compétence en équipe, avec un appui ou une supervision.\n3 Maîtrise : vous exercez seul et en responsabilité, y compris sur des dossiers complexes.\n4 Expertise et référence : on vous sollicite comme référent, vous formez, arbitrez ou faites doctrine.",
+  appetence: "Ce que vous souhaitez faire de cette compétence, indépendamment de votre niveau : l'approfondir, la transmettre ou former, la valoriser dans votre prochain poste, ou rien de particulier.\n\nC'est cette information qui rend la déclaration utile à l'accompagnement des parcours.",
+  transversales: "Le métier d'inspection générale propre à l'IGEDD, le référentiel DIESE des cadres de direction, le pilotage et les fonctions support.\n\nRetenez trois compétences que vous exercez ou avez exercées de façon significative, pas celles que vous aimeriez acquérir.",
+  particulieres: "Domaines sectoriels et techniques issus de la nomenclature Comète du Cerema : territoires, bâtiment, mobilités, infrastructures, environnement et risques, mer et littoral, numérique.\n\nRetenez ce qui caractérise votre expertise propre, celle que l'on vient chercher chez vous.",
+  projet: "Orientation envisagée à l'issue de votre affectation : type de fonction, secteur, échéance, appuis souhaités. Lu uniquement par le secrétariat général, dans le cadre de l'accompagnement des parcours.",
+  commentaire: "Une compétence que vous exercez manque à la nomenclature, ou un libellé vous semble mal formulé : ces retours alimentent la mise à jour annuelle du référentiel."
+};
+
+/* ---------- chargement du référentiel et construction de l'arbre ---------- */
 async function charger(){
   const [rac, mac, col, cmp, ins, cam] = await Promise.all([
-    grist.docApi.fetchTable('Ref_Racines'),
-    grist.docApi.fetchTable('Ref_Macro'),
-    grist.docApi.fetchTable('Ref_Collective'),
-    grist.docApi.fetchTable('Ref_Competences'),
-    grist.docApi.fetchTable('Inspecteurs').catch(()=>null),
-    grist.docApi.fetchTable('Campagnes').catch(()=>null)
+    grist.docApi.fetchTable('Ref_Racines'), grist.docApi.fetchTable('Ref_Macro'),
+    grist.docApi.fetchTable('Ref_Collective'), grist.docApi.fetchTable('Ref_Competences'),
+    grist.docApi.fetchTable('Inspecteurs').catch(() => null), grist.docApi.fetchTable('Campagnes').catch(() => null)
   ]);
-  colonnes(rac).forEach(r=>REF.racines[r.id]=r);
-  colonnes(mac).forEach(r=>REF.macros[r.id]=r);
-  colonnes(col).forEach(r=>REF.colls[r.id]=r);
-  REF.comps = colonnes(cmp).filter(c=>c.Actif !== false).map(c=>{
-    const ra = REF.racines[c.Racine], ma = REF.macros[c.Macro], co = REF.colls[c.Collective];
-    c._racine = ra ? ra.Libelle : '';
-    c._macro  = ma ? ma.Libelle : '';
-    c._coll   = co ? co.Libelle : '';
-    c._chemin = [c._racine, c._macro, c._coll].filter(x=>x && x!=='(non rattaché)').join(' › ');
-    c._rech   = sansAccent([c.Libelle, c.Description, c._chemin, c.Code].join(' '));
-    return c;
+  colonnes(rac).forEach(r => REF.racines[r.id] = r);
+  colonnes(mac).forEach(r => REF.macros[r.id] = r);
+  colonnes(col).forEach(r => REF.colls[r.id] = r);
+  REF.comps = colonnes(cmp).filter(c => c.Actif !== false);
+  REF.comps.forEach(c => REF.parId[c.id] = c);
+  if(ins) colonnes(ins).forEach(r => INSPECTEURS[r.id] = r);
+  if(cam) colonnes(cam).forEach(r => CAMPAGNES[r.id] = r);
+  construireArbre();
+}
+
+function codeRacine(r){
+  const m = /^([A-Z]\d)\b/.exec(r.Libelle || '') || /-([A-Z]\d)$/.exec(r.Code || '');
+  return m ? m[1] : '';
+}
+function libRacine(r){ return (r.Libelle || '').replace(/^[A-Z]\d\s*-\s*/, '').trim(); }
+
+function construireArbre(){
+  NOEUDS = {}; FEUILLE = {};
+  const nn = (key, type, label, extra) => (NOEUDS[key] = Object.assign({key, type, label, enfants:[]}, extra || {}));
+  const nat = {T: nn('n-T', 'nature', 'Compétences transversales', {nature:'T'}),
+               P: nn('n-P', 'nature', 'Compétences particulières', {nature:'P'})};
+  const R = {}, M = {}, C = {};
+  Object.values(REF.racines).forEach(r => R[r.id] = nn('r-' + r.id, 'racine', libRacine(r), {code: codeRacine(r), domaine: r.Domaine, rec: r}));
+  Object.values(REF.macros).forEach(m => M[m.id] = nn('m-' + m.id, 'macro', m.Libelle, {ordre: m.Code || '', rec: m}));
+  Object.values(REF.colls).forEach(c => C[c.id] = nn('c-' + c.id, 'coll', c.Libelle, {rec: c}));
+  // rattachement : compétence > collective > macro > racine, avec repli si un maillon manque
+  const natureRacine = {};
+  REF.comps.forEach(c => {
+    const f = nn('k-' + c.id, 'comp', c.Libelle, {comp: c});
+    FEUILLE[c.id] = f;
+    const p = C[c.Collective] || M[c.Macro] || R[c.Racine];
+    if(p) p.enfants.push(f);
+    const rid = c.Racine || (REF.macros[c.Macro] || {}).Racine;
+    if(rid){ natureRacine[rid] = natureRacine[rid] || {T:0, P:0}; natureRacine[rid][codeNature(c)]++; }
   });
-  REF.comps.forEach(c=>REF.parCode[c.id]=c);
-  if(ins) colonnes(ins).forEach(r=>INSPECTEURS[r.id]=r);
-  if(cam) colonnes(cam).forEach(r=>CAMPAGNES[r.id]=r);
-  remplirFiltreRacines();
+  Object.values(REF.colls).forEach(c => { const p = M[c.Macro] || R[c.Racine]; if(p && C[c.id].enfants.length) p.enfants.push(C[c.id]); });
+  Object.values(REF.macros).forEach(m => { const p = R[m.Racine]; if(p && M[m.id].enfants.length) p.enfants.push(M[m.id]); });
+  // tri : ordre de la source pour les feuilles et collectives, code pour les macros
+  Object.values(M).forEach(m => m.enfants.sort((a, b) => (a.type === b.type ? 0 : a.type === 'comp' ? 1 : -1) || idDe(a) - idDe(b)));
+  Object.values(C).forEach(c => c.enfants.sort((a, b) => idDe(a) - idDe(b)));
+  Object.values(R).forEach(r => r.enfants.sort((a, b) => String(a.ordre || '').localeCompare(String(b.ordre || '')) || idDe(a) - idDe(b)));
+  // racines vers les deux natures ; les fonctions support sont regroupées
+  const support = nn('g-SUP', 'groupe', 'Fonctions support', {sous: 'Gestion, finances, administration, communication, ressources humaines, systèmes d’information'});
+  const rangT = {IGD: 0, DIR: 1, PIL: 2};
+  Object.values(R).filter(r => r.enfants.length).forEach(r => {
+    const nr = natureRacine[r.rec.id] || {T:0, P:0};
+    const n = nr.T >= nr.P ? 'T' : 'P';
+    r.nature = n;
+    if(n === 'T' && r.domaine === 'SUP') support.enfants.push(r); else nat[n].enfants.push(r);
+  });
+  support.enfants.sort((a, b) => a.rec.id - b.rec.id);
+  if(support.enfants.length) nat.T.enfants.push(support);
+  nat.T.enfants.sort((a, b) => (rangT[a.domaine] ?? 9) - (rangT[b.domaine] ?? 9));
+  nat.P.enfants.sort((a, b) => {
+    const ca = a.code, cb = b.code;
+    if(ca && cb) return ca.localeCompare(cb);
+    if(ca || cb) return ca ? -1 : 1;
+    return a.label.localeCompare(b.label, 'fr');
+  });
+  RACINES_ARBRE = [nat.T, nat.P];
+  RACINES_ARBRE.forEach(simplifier);
+  const lier = (n, parent, niv) => {
+    n.parent = parent; n.niv = niv;
+    if(n.type === 'comp'){ n.nb = 1; return 1; }
+    n.nb = n.enfants.reduce((s, e) => s + lier(e, n, niv + 1), 0);
+    return n.nb;
+  };
+  RACINES_ARBRE.forEach(n => lier(n, null, 0));
+  REF.comps.forEach(c => {
+    const f = FEUILLE[c.id]; const chemin = [];
+    for(let p = f && f.parent; p && p.type !== 'nature'; p = p.parent) chemin.unshift(p.label);
+    c._chemin = chemin; c._rech = sansAccent([c.Libelle, c.Description, chemin.join(' '), c.Code].join(' '));
+  });
+}
+function idDe(n){ return n.comp ? n.comp.id : (n.rec ? n.rec.id : 0); }
+/* Allège l'arbre : une branche qui n'a qu'un enfant n'ajoute pas de clic inutile. */
+function simplifier(n){
+  n.enfants.forEach(simplifier);
+  if(n.type !== 'nature' && n.type !== 'groupe' && n.type !== 'comp'){
+    while(n.enfants.length === 1 && n.enfants[0].type !== 'comp'){
+      const e = n.enfants[0];
+      if(cle(e.label) !== cle(n.label)) n.sous = n.sous ? n.sous + ' › ' + e.label : e.label;
+      n.enfants = e.enfants;
+    }
+  }
+  n.enfants = n.enfants.map(e => (e.type !== 'comp' && e.enfants.length === 1 && e.enfants[0].type === 'comp'
+                                  && cle(e.enfants[0].label) === cle(e.label)) ? e.enfants[0] : e);
 }
 
-function remplirFiltreRacines(){
-  const s = $('#f-racine');
-  const nature = cible ? cible.nature : null;
-  [...s.querySelectorAll('option:not(:first-child)')].forEach(o=>o.remove());
-  const vues = new Set(REF.comps.filter(c=>!nature || codeNature(c)===nature).map(c=>c.Racine));
-  Object.values(REF.racines)
-    .filter(r=>vues.has(r.id))
-    .sort((a,b)=>{
-      const pa = a.Domaine==='IGD' ? 0 : 1, pb = b.Domaine==='IGD' ? 0 : 1;
-      return pa!==pb ? pa-pb : a.Libelle.localeCompare(b.Libelle,'fr');
-    })
-    .forEach(r=>{ const o=el('option',null,r.Libelle); o.value=r.id; s.appendChild(o); });
-}
-const codeNature = c => (c.Nature === 'Transversale') ? 'T' : 'P';
-
-/* ---------- déclaration courante ---------- */
+/* ---------- déclaration ---------- */
 async function chargerDeclaration(rec){
   SEL = {T:[], P:[]};
-  if(!rec || !rec.id){ DECL = null; rendre(); return; }
-  // On ne se fie pas au contenu de l'enregistrement transmis par Grist, qui dépend
-  // du mappage de colonnes de la section : on relit la ligne dans la table.
+  if(!rec || !rec.id){ DECL = null; modifie = false; rendreTout(); return; }
   let ligne = null;
-  try{
-    ligne = colonnes(await grist.docApi.fetchTable('Declarations')).find(d=>d.id === rec.id);
-  }catch(e){ console.warn('relecture de Declarations impossible', e); }
+  try{ ligne = colonnes(await grist.docApi.fetchTable('Declarations')).find(d => d.id === rec.id); }
+  catch(e){ console.warn('relecture de Declarations impossible', e); }
   DECL = Object.assign({}, rec, ligne || {});
-  const dc = colonnes(await grist.docApi.fetchTable('Declaration_Competences'))
-             .filter(r=>r.Declaration === DECL.id);
-  dc.sort((a,b)=>(a.Rang||0)-(b.Rang||0));
-  dc.forEach(r=>{
-    const c = REF.parCode[r.Competence];
-    if(!c) return;
+  const dc = colonnes(await grist.docApi.fetchTable('Declaration_Competences')).filter(r => r.Declaration === DECL.id);
+  dc.sort((a, b) => (a.Rang || 0) - (b.Rang || 0));
+  dc.forEach(r => {
+    const c = REF.parId[r.Competence]; if(!c) return;
     const n = codeNature(c);
-    if(SEL[n].length < MAX)
-      SEL[n].push({compId:c.id, niveau:r.Niveau||'', appetence:r.Appetence||'',
-                   precision:r.Precision||'', rowId:r.id});
+    if(SEL[n].length < MAX) SEL[n].push({compId: c.id, niveau: r.Niveau || '', appetence: r.Appetence || '', precision: r.Precision || ''});
   });
-  $('#projet').value = DECL.Projet_professionnel || '';
-  $('#comm').value   = DECL.Commentaire || '';
-  rendre();
+  DECL._projet = DECL.Projet_professionnel || ''; DECL._comm = DECL.Commentaire || '';
+  modifie = false; etat('', '');
+  rendreTout();
 }
+const estPrise = id => SEL.T.some(s => s.compId === id) || SEL.P.some(s => s.compId === id);
+const complete = s => !!(s.niveau && s.appetence);
+function marquer(){ modifie = true; etat('Modifications non enregistrées.', ''); rendreTete(); }
 
-/* ---------- rendu ---------- */
-function rendre(){
-  $('#chargement').hidden = true;
-  $('#app').hidden = false;
-  $('#pied').hidden = false;
-
-  if(!DECL){
-    $('#nom').textContent = 'Aucune déclaration sélectionnée';
-    $('#sous').textContent = "Sélectionnez votre ligne dans le tableau des déclarations, à gauche de cette page.";
-    $('#zone-T').innerHTML = ''; $('#zone-P').innerHTML = '';
-    $('#b-enr').disabled = true; $('#b-soum').disabled = true;
+function basculer(c){
+  if(!DECL){ toast('Sélectionnez d’abord votre déclaration dans le tableau de la page.'); return; }
+  if(!accesEcriture) return;
+  const n = codeNature(c), i = SEL[n].findIndex(s => s.compId === c.id);
+  if(i >= 0){
+    const s = SEL[n][i];
+    SEL[n].splice(i, 1); marquer(); rendreTout();
+    toast('« ' + c.Libelle + ' » retirée.', {lib: 'Annuler', fn: () => { SEL[n].splice(i, 0, s); marquer(); rendreTout(); }});
     return;
   }
-  $('#b-enr').disabled = !accesEcriture; $('#b-soum').disabled = !accesEcriture;
-
-  const ins = INSPECTEURS[DECL.Inspecteur];
-  const cam = CAMPAGNES[DECL.Campagne];
-  const nomAgent = ins ? ((ins.Prenom||'') + ' ' + (ins.Nom||'')).trim() : '';
-  $('#nom').textContent = nomAgent || (DECL.Agent || 'Déclaration n°' + DECL.id);
-  const bouts = [];
-  if(cam) bouts.push(cam.Libelle || ('Campagne ' + (cam.Annee || '')));
-  if(ins && ins.Section) bouts.push('Section ' + ins.Section);
-  if(ins && ins.Corps) bouts.push(ins.Corps);
-  $('#sous').textContent = bouts.join(' — ');
-
-  const st = DECL.Statut || 'Non commencée';
-  const b = $('#statut'); b.textContent = st;
-  b.className = 'badge ' + ({'Brouillon':'b-brouillon','Soumise':'b-soumise','Validée':'b-validee'}[st] || 'b-neutre');
-  $('#maj').textContent = DECL.Date_maj ? 'Mise à jour le ' + new Date(DECL.Date_maj*1000).toLocaleString('fr-FR') : '';
-
-  const zone = $('#alerte-zone'); zone.innerHTML='';
-  const retenues = [...SEL.T, ...SEL.P].filter(Boolean).map(x=>REF.parCode[x.compId]).filter(Boolean);
-  if(retenues.length && !retenues.some(c=>c.Domaine==='IGD')){
-    const cn = el('div','conseil');
-    cn.textContent = "Aucune compétence du bloc « IGEDD — métier d'inspection générale » n'est retenue. "
-      + "Ce bloc, en tête de la liste des secteurs et fonctions, décrit ce que l'exercice à l'inspection "
-      + "vous a spécifiquement apporté : conduite de mission, audit, autorité environnementale, IGRH, "
-      + "mandats, postures. C'est ce que valorisent le plus les employeurs. Ce rappel ne bloque rien.";
-    zone.appendChild(cn);
+  if(SEL[n].length >= MAX){
+    toast('Vous avez déjà retenu trois compétences ' + NOM_NATURE[n] + 's. Retirez-en une pour la remplacer.');
+    secouer(n); return;
   }
-  if(st === 'Soumise' || st === 'Validée'){
-    const a = el('div','alerte');
-    a.textContent = 'Votre déclaration a été ' + st.toLowerCase() + '. Vous pouvez encore la modifier puis la soumettre de nouveau tant que la campagne est ouverte.';
-    zone.appendChild(a);
-  }
-
-  ['T','P'].forEach(n=>{
-    const z = $('#zone-'+n); z.innerHTML='';
-    for(let i=0;i<MAX;i++) z.appendChild(carte(n,i));
-    const c = $('#cpt-'+n);
-    const nb = SEL[n].filter(s=>s).length;
-    c.textContent = nb + ' / ' + MAX;
-    c.className = 'compte' + (nb===MAX?' ok':'');
-  });
+  SEL[n].push({compId: c.id, niveau: '', appetence: '', precision: ''});
+  marquer(); rendreTout();
+  const etroit = window.matchMedia('(max-width:760px)').matches;
+  toast('Ajoutée à vos compétences ' + NOM_NATURE[n] + 's (' + SEL[n].length + ' sur 3). Pensez à indiquer niveau et appétence.',
+        etroit ? {lib: 'Voir ma déclaration', fn: () => vue('decl')} : null);
+}
+function secouer(n){
+  document.querySelectorAll('#bloc-' + n + ' .carte').forEach(c => { c.classList.remove('alerte-vive'); void c.offsetWidth; c.classList.add('alerte-vive'); });
 }
 
-function carte(nature, i){
-  const s = SEL[nature][i];
-  if(!s){
-    const d = el('div','carte vide');
-    const b = el('button','btn-s','+ Choisir une compétence');
-    b.title = nature==='T'
-      ? "Ouvre le sélecteur des compétences transversales : métier d'inspection IGEDD, pilotage et fonctions support."
-      : "Ouvre le sélecteur des compétences particulières : domaines sectoriels et techniques.";
-    b.onclick = ()=>ouvrir(nature, i);
-    b.disabled = !accesEcriture;
-    d.appendChild(b);
-    return d;
+/* ---------- arbre : rendu ---------- */
+function motsRecherche(){ return sansAccent(UI.q.trim()).split(/\s+/).filter(m => m.length >= 2); }
+function ouvrirChemin(compId){
+  const f = FEUILLE[compId];
+  for(let p = f && f.parent; p; p = p.parent) UI.ouverts.add(p.key);
+}
+function visibleFiltre(f){
+  const c = f.comp;
+  if(UI.filtre === 'T' || UI.filtre === 'P') return codeNature(c) === UI.filtre;
+  if(UI.filtre === 'mes') return estPrise(c.id);
+  return true;
+}
+function rendreArbre(){
+  const boite = $('#arbre'), haut = boite.scrollTop;
+  boite.innerHTML = '';
+  const mots = motsRecherche();
+  const enRecherche = mots.length > 0;
+  let correspond = null, nbRes = 0; const nbCorr = {};
+  if(enRecherche || UI.filtre !== 'tout'){
+    correspond = new Set();
+    REF.comps.forEach(c => {
+      const f = FEUILLE[c.id]; if(!f || !visibleFiltre(f)) return;
+      if(enRecherche && !mots.every(m => c._rech.includes(m))) return;
+      correspond.add(f.key); nbRes++;
+      for(let p = f.parent; p; p = p.parent){ correspond.add(p.key); nbCorr[p.key] = (nbCorr[p.key] || 0) + 1; }
+    });
   }
-  const c = REF.parCode[s.compId];
-  const d = el('div','carte');
-  const rg = el('span','rang', (nature==='T'?'Transversale ':'Particulière ') + (i+1));
-  d.appendChild(rg);
+  const deplier = enRecherche || UI.filtre === 'mes';
+  $('#infos-arbre').textContent = correspond ? nbRes + ' compétence' + (nbRes > 1 ? 's' : '') : REF.comps.length + ' compétences';
+  if(correspond && !nbRes){
+    boite.appendChild(el('div', 'vide-arbre', UI.filtre === 'mes' && !enRecherche
+      ? 'Vous n’avez encore retenu aucune compétence. Cochez-les dans l’arborescence.'
+      : 'Aucune compétence ne correspond. Essayez un autre mot, ou un mot plus court.'));
+    return;
+  }
+  const LIMITE = 400; let rendues = 0, coupe = false;
+  const frag = document.createDocumentFragment();
+  const rendreNoeud = (n, cont) => {
+    if(correspond && !correspond.has(n.key)) return;
+    if(n.type === 'comp'){
+      if(rendues >= LIMITE){ coupe = true; return; }
+      rendues++; cont.appendChild(ligneFeuille(n, mots)); return;
+    }
+    const ouvert = deplier || UI.ouverts.has(n.key);
+    const li = el('div', 't-' + n.type + (ouvert ? ' ouvert' : ''));
+    li.setAttribute('role', 'treeitem'); li.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    li.dataset.key = n.key;
+    li.appendChild(ligneBranche(n, mots, correspond ? nbCorr : null));
+    if(ouvert){
+      const g = el('div'); g.setAttribute('role', 'group');
+      n.enfants.forEach(e => rendreNoeud(e, g));
+      li.appendChild(g);
+    }
+    cont.appendChild(li);
+  };
+  RACINES_ARBRE.forEach(n => rendreNoeud(n, frag));
+  boite.appendChild(frag);
+  if(coupe) boite.appendChild(el('div', 'plus-arbre', 'Seules les ' + LIMITE + ' premières compétences sont affichées. Précisez la recherche.'));
+  boite.scrollTop = haut;
+}
+function nbChoisies(n){
+  let k = 0;
+  [...SEL.T, ...SEL.P].forEach(s => { for(let p = FEUILLE[s.compId]; p; p = p.parent) if(p === n){ k++; break; } });
+  return k;
+}
+function ligneBranche(n, mots, nbCorr){
+  const b = el('button', 'n-ligne'); b.type = 'button'; b.style.setProperty('--niv', n.niv);
+  const chev = el('span', 'chev'); chev.innerHTML = CHEVRON; b.appendChild(chev);
+  const txt = el('span', 'n-txt');
+  const lib = el('span', 'n-lib');
+  if(n.type === 'racine' && n.code){ const c = el('span', 'code ' + n.code[0], n.code); lib.appendChild(c); }
+  const t = document.createElement('span'); t.innerHTML = surligne(n.label, mots); lib.appendChild(t);
+  if(n.type === 'racine' && n.domaine === 'IGD') lib.appendChild(el('span', 'tag tag-igedd', 'IGEDD'));
+  txt.appendChild(lib);
+  if(n.sous) txt.appendChild(el('span', 'n-sous', n.sous));
+  b.appendChild(txt);
+  const dr = el('span', 'n-droite');
+  const k = nbChoisies(n);
+  if(n.type === 'nature'){
+    const e = el('span', 'etat-nature' + (SEL[n.nature].length >= MAX ? ' plein' : ''), SEL[n.nature].length + ' / 3 retenues');
+    dr.appendChild(e);
+  } else {
+    if(k) { const p = el('span', 'n-choix', String(k)); p.title = k + ' compétence' + (k > 1 ? 's' : '') + ' retenue' + (k > 1 ? 's' : '') + ' dans cette branche'; dr.appendChild(p); }
+    const nb = el('span', 'n-nb', nbCorr ? (nbCorr[n.key] || 0) + ' / ' + n.nb : String(n.nb));
+    nb.title = nbCorr ? 'compétences affichées sur ' + n.nb + ' dans cette branche' : n.nb + ' compétences dans cette branche';
+    dr.appendChild(nb);
+  }
+  b.appendChild(dr);
+  b.onclick = () => {
+    if(motsRecherche().length || UI.filtre === 'mes') return;   // en recherche tout est déplié
+    if(UI.ouverts.has(n.key)) UI.ouverts.delete(n.key); else UI.ouverts.add(n.key);
+    rendreArbre();
+  };
+  if(n.type === 'nature') b.title = n.nature === 'T' ? AIDE.transversales : AIDE.particulieres;
+  return b;
+}
+function ligneFeuille(f, mots){
+  const c = f.comp, prise = estPrise(c.id);
+  const li = el('div', 't-comp' + (prise ? ' prise' : '')); li.setAttribute('role', 'treeitem'); li.dataset.key = f.key;
+  const b = el('button', 'n-ligne'); b.type = 'button'; b.style.setProperty('--niv', f.niv);
+  b.setAttribute('aria-pressed', prise ? 'true' : 'false');
+  b.appendChild(el('span', 'case'));
+  const txt = el('span', 'n-txt');
+  const lib = el('span', 'n-lib'); lib.innerHTML = surligne(c.Libelle, mots);
+  if(c.Statut === 'Nouvelle 2026') lib.appendChild(el('span', 'tag tag-new', 'nouveau'));
+  txt.appendChild(lib);
+  if(c.Description){ const d = el('span', 'n-desc'); d.innerHTML = surligne(c.Description, mots); d.title = c.Description; txt.appendChild(d); }
+  b.appendChild(txt);
+  if(prise){
+    const n = codeNature(c), i = SEL[n].findIndex(s => s.compId === c.id);
+    const dr = el('span', 'n-droite'); dr.appendChild(el('span', 'n-slot', (n === 'T' ? 'Transversale ' : 'Particulière ') + (i + 1))); b.appendChild(dr);
+  }
+  b.title = prise ? 'Cliquer pour retirer cette compétence de votre déclaration' : 'Cliquer pour retenir cette compétence';
+  b.onclick = () => basculer(c);
+  li.appendChild(b);
+  return li;
+}
+function montrerDansArbre(compId){
+  UI.q = ''; $('#q').value = ''; $('#q-vider').hidden = true;
+  UI.filtre = 'tout'; majPuces();
+  ouvrirChemin(compId); vue('explorer'); rendreArbre();
+  const li = $('#arbre [data-key="k-' + compId + '"]');
+  if(li){ li.scrollIntoView({block: 'center', behavior: 'smooth'}); li.classList.add('eclair'); setTimeout(() => li.classList.remove('eclair'), 1700); }
+}
 
-  const x = el('button','btn-x','×');
-  x.title = 'Retirer cette compétence de votre déclaration. Aucune donnée n’est perdue tant que vous n’enregistrez pas.'; x.disabled = !accesEcriture;
-  x.onclick = ()=>{ SEL[nature].splice(i,1); rendre(); marquer(); };
-  d.appendChild(x);
-
-  const ch = el('div','chemin'); ch.innerHTML = esc(c._chemin || '(hors arborescence)');
-  d.appendChild(ch);
-  const tc = el('div','titre-comp', c.Libelle);
-  if(c.Domaine==='IGD') tc.appendChild(el('span','tag','IGEDD'));
-  d.appendChild(tc);
-  if(c.Description) d.appendChild(el('div','desc', c.Description));
-
-  const lN = el('label',null,'Niveau de maîtrise'); lN.appendChild(aide(AIDE.niveau, true));
-  d.appendChild(lN);
-  const sn = el('select');
-  sn.appendChild(el('option',null,'— à renseigner —')).value='';
-  NIVEAUX.forEach(v=>{ const o=el('option',null,v); o.value=v; if(s.niveau===v) o.selected=true; sn.appendChild(o); });
-  sn.disabled = !accesEcriture;
-  sn.onchange = ()=>{ s.niveau = sn.value; marquer(); };
-  d.appendChild(sn);
-
-  const lA = el('label',null,'Appétence'); lA.appendChild(aide(AIDE.appetence, true));
-  d.appendChild(lA);
-  const sa = el('select');
-  sa.appendChild(el('option',null,'— à renseigner —')).value='';
-  APPETENCES.forEach(v=>{ const o=el('option',null,v); o.value=v; if(s.appetence===v) o.selected=true; sa.appendChild(o); });
-  sa.disabled = !accesEcriture;
-  sa.onchange = ()=>{ s.appetence = sa.value; marquer(); };
-  d.appendChild(sa);
-
-  const lP = el('label',null,'Précision (facultatif)'); lP.appendChild(aide(AIDE.precision, true));
-  d.appendChild(lP);
-  const tp = el('textarea'); tp.rows=2; tp.value = s.precision||'';
-  tp.placeholder = 'Contexte, réalisation marquante, période…';
-  tp.disabled = !accesEcriture;
-  tp.oninput = ()=>{ s.precision = tp.value; marquer(); };
-  d.appendChild(tp);
-
+/* ---------- volet déclaration : rendu ---------- */
+function rendreDecl(){
+  const z = $('#decl'); const haut = z.scrollTop; z.innerHTML = '';
+  if(!lsGet('masque-intro-vu')){
+    const it = el('div', 'intro');
+    it.innerHTML = '<b>En trois temps</b><ol><li>Parcourez l’arborescence du référentiel, ou tapez un mot dans la recherche.</li>'
+      + '<li>Cochez trois compétences transversales et trois compétences particulières.</li>'
+      + '<li>Indiquez pour chacune votre niveau et votre appétence, puis soumettez.</li></ol>';
+    const f = el('button', 'fermer', '×'); f.title = 'Masquer ce mode d’emploi'; f.setAttribute('aria-label', 'Masquer ce mode d’emploi');
+    f.onclick = () => { lsSet('masque-intro-vu', '1'); rendreDecl(); };
+    it.appendChild(f); z.appendChild(it);
+  }
+  if(!DECL){
+    const v = el('div', 'sans-decl');
+    v.innerHTML = '<b>Aucune déclaration sélectionnée.</b><br>Sélectionnez votre ligne dans le tableau des déclarations de cette page. Vous pouvez déjà parcourir le référentiel.';
+    z.appendChild(v); return;
+  }
+  const st = DECL.Statut || 'Non commencée';
+  if(st === 'Soumise' || st === 'Validée'){
+    const ds = DECL.Date_soumission ? ' le ' + new Date(DECL.Date_soumission * 1000).toLocaleDateString('fr-FR') : '';
+    z.appendChild(el('div', st === 'Validée' ? 'info-bleu' : 'info-ok', 'Déclaration ' + st.toLowerCase() + ds + '. Vous pouvez encore la modifier puis la soumettre de nouveau tant que la campagne est ouverte.'));
+  }
+  ['T', 'P'].forEach(n => z.appendChild(blocNature(n)));
+  const d = el('details', 'facultatif');
+  if(DECL._projet || DECL._comm) d.open = true;
+  d.appendChild(el('summary', null, 'Projet professionnel et observations (facultatif)'));
+  const l1 = el('label', null, 'Projet professionnel'); l1.appendChild(aide(AIDE.projet)); d.appendChild(l1);
+  const t1 = el('textarea'); t1.rows = 3; t1.value = DECL._projet; t1.disabled = !accesEcriture;
+  t1.placeholder = 'Ex. : direction d’établissement public dans le champ de l’eau et des risques, à horizon 2027.';
+  t1.oninput = () => { DECL._projet = t1.value; marquer(); }; d.appendChild(t1);
+  const l2 = el('label', null, 'Autres compétences ou observations'); l2.appendChild(aide(AIDE.commentaire)); d.appendChild(l2);
+  const t2 = el('textarea'); t2.rows = 2; t2.value = DECL._comm; t2.disabled = !accesEcriture;
+  t2.placeholder = 'Compétence absente de la nomenclature, précision sur un parcours…';
+  t2.oninput = () => { DECL._comm = t2.value; marquer(); }; d.appendChild(t2);
+  z.appendChild(d);
+  z.scrollTop = haut;
+}
+function blocNature(n){
+  const b = el('div', 'bloc'); b.id = 'bloc-' + n;
+  const t = el('div', 'bloc-tete');
+  t.appendChild(el('h2', null, n === 'T' ? 'Compétences transversales' : 'Compétences particulières'));
+  t.appendChild(aide(n === 'T' ? AIDE.transversales : AIDE.particulieres));
+  const L = SEL[n];
+  const c = el('span', 'compte' + (L.length === MAX && L.every(complete) ? ' ok' : ''), L.length + ' / 3');
+  t.appendChild(c); b.appendChild(t);
+  b.appendChild(el('p', 'consigne', n === 'T'
+    ? 'Métier d’inspection, management, pilotage et fonctions support.'
+    : 'Domaines sectoriels et techniques : votre expertise propre.'));
+  if(n === 'T' && L.length && !L.some(s => (REF.parId[s.compId] || {}).Domaine === 'IGD')){
+    const cn = el('div', 'conseil');
+    cn.innerHTML = 'Aucune compétence du bloc <b>IGEDD, métier d’inspection générale</b> n’est retenue. C’est pourtant ce que l’exercice à l’inspection vous a spécifiquement apporté, et ce que les employeurs valorisent le plus. Ce rappel ne bloque rien.';
+    const go = el('button', 'c-prec-lien', 'Ouvrir ce bloc'); go.style.marginLeft = '4px';
+    go.onclick = () => { UI.q = ''; $('#q').value = ''; UI.filtre = 'tout'; majPuces(); UI.ouverts.add('n-T');
+      const r = RACINES_ARBRE[0].enfants.find(x => x.domaine === 'IGD'); if(r) UI.ouverts.add(r.key); vue('explorer'); rendreArbre();
+      const li = r && $('#arbre [data-key="' + r.key + '"]'); if(li) li.scrollIntoView({block: 'start', behavior: 'smooth'}); };
+    cn.appendChild(go); b.appendChild(cn);
+  }
+  for(let i = 0; i < MAX; i++) b.appendChild(L[i] ? carte(n, i) : emplacementVide(n, i));
+  return b;
+}
+function emplacementVide(n, i){
+  const v = el('div', 'vide');
+  v.appendChild(el('span', 'rg', (n === 'T' ? 'Transversale ' : 'Particulière ') + (i + 1)));
+  v.appendChild(document.createTextNode('Cochez une compétence ' + NOM_NATURE[n] + ' dans l’arborescence.'));
+  v.appendChild(el('br'));
+  const b = el('button', null, n === 'T' ? 'Parcourir les transversales' : 'Parcourir les particulières');
+  b.disabled = !accesEcriture;
+  b.onclick = () => { UI.filtre = n; UI.ouverts.add('n-' + n); majPuces(); vue('explorer'); rendreArbre(); $('#arbre').scrollTop = 0; $('#q').focus(); };
+  v.appendChild(b);
+  return v;
+}
+function carte(n, i){
+  const s = SEL[n][i], c = REF.parId[s.compId];
+  const d = el('div', 'carte ' + (complete(s) ? 'complete' : 'a-qualifier')); d.id = 'carte-' + n + i;
+  const h = el('div', 'c-haut');
+  h.appendChild(el('span', 'c-rang', (n === 'T' ? 'T' : 'P') + (i + 1)));
+  const ti = el('div', 'c-titre', c ? c.Libelle : 'Compétence introuvable (n°' + s.compId + ')');
+  if(c && c.Domaine === 'IGD') ti.appendChild(el('span', 'tag tag-igedd', 'IGEDD'));
+  h.appendChild(ti);
+  const x = el('button', 'c-retirer', '×'); x.title = 'Retirer cette compétence'; x.setAttribute('aria-label', 'Retirer cette compétence');
+  x.disabled = !accesEcriture; x.onclick = () => c ? basculer(c) : (SEL[n].splice(i, 1), marquer(), rendreTout());
+  h.appendChild(x); d.appendChild(h);
+  if(c){
+    const ch = el('div', 'c-chemin'); ch.appendChild(document.createTextNode((c._chemin || []).join(' › ') + ' '));
+    const voir = el('button', null, 'voir dans l’arborescence'); voir.onclick = () => montrerDansArbre(c.id); ch.appendChild(voir);
+    d.appendChild(ch);
+  }
+  const lN = el('div', 'c-etiq', 'Niveau de maîtrise'); lN.appendChild(aide(AIDE.niveau)); d.appendChild(lN);
+  const seg = el('div', 'segments'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Niveau de maîtrise');
+  NIVEAUX.forEach((v, k) => {
+    const bt = el('button'); bt.type = 'button'; bt.setAttribute('aria-pressed', s.niveau === v ? 'true' : 'false'); bt.title = v;
+    bt.innerHTML = '<span class="chiffre">' + (k + 1) + '</span><span class="mot">' + esc(NIV_MOT[k]) + '</span>';
+    bt.disabled = !accesEcriture;
+    bt.onclick = () => { s.niveau = (s.niveau === v ? '' : v); marquer(); rendreTout(); };
+    seg.appendChild(bt);
+  });
+  d.appendChild(seg);
+  const lA = el('div', 'c-etiq', 'Appétence'); lA.appendChild(aide(AIDE.appetence)); d.appendChild(lA);
+  const pil = el('div', 'pilules'); pil.setAttribute('role', 'group'); pil.setAttribute('aria-label', 'Appétence');
+  APPETENCES.forEach((v, k) => {
+    const bt = el('button', null, APP_MOT[k]); bt.type = 'button'; bt.title = v;
+    bt.setAttribute('aria-pressed', s.appetence === v ? 'true' : 'false'); bt.disabled = !accesEcriture;
+    bt.onclick = () => { s.appetence = (s.appetence === v ? '' : v); marquer(); rendreTout(); };
+    pil.appendChild(bt);
+  });
+  d.appendChild(pil);
+  if(s.precision || s.precOuverte){
+    const lP = el('div', 'c-etiq', 'Précision (facultatif)'); d.appendChild(lP);
+    const tp = el('textarea'); tp.rows = 2; tp.value = s.precision || ''; tp.disabled = !accesEcriture;
+    tp.placeholder = 'Une réalisation marquante, un contexte, une période…';
+    tp.oninput = () => { s.precision = tp.value; marquer(); };
+    d.appendChild(tp);
+    if(s.precOuverte && !s.precision) setTimeout(() => tp.focus(), 0);
+  } else {
+    const l = el('button', 'c-prec-lien', '+ Ajouter une précision (facultatif)'); l.disabled = !accesEcriture;
+    l.onclick = () => { s.precOuverte = true; rendreDecl(); };
+    d.appendChild(l);
+  }
   return d;
 }
 
-/* ---------- modale de sélection ---------- */
-function ouvrir(nature, i){
-  cible = {nature, index:i};
-  $('#m-titre').textContent = nature==='T'
-    ? 'Choisir une compétence transversale'
-    : 'Choisir une compétence particulière';
-  $('#f-q').value=''; $('#f-macro').innerHTML='<option value="">Toutes les macrocompétences</option>';
-  $('#f-coll').innerHTML='<option value="">Toutes les compétences collectives</option>';
-  remplirFiltreRacines();
-  $('#f-racine').value='';
-  $('#modale').classList.add('on');
-  filtrer();
-  setTimeout(()=>$('#f-q').focus(), 30);
-}
-function fermer(){ $('#modale').classList.remove('on'); cible=null; }
-
-function candidats(){
-  if(!cible) return [];
-  let L = REF.comps.filter(c=>codeNature(c)===cible.nature);
-  const r = $('#f-racine').value, m = $('#f-macro').value, k = $('#f-coll').value;
-  if(r) L = L.filter(c=>String(c.Racine)===r);
-  if(m) L = L.filter(c=>String(c.Macro)===m);
-  if(k) L = L.filter(c=>String(c.Collective)===k);
-  const q = sansAccent($('#f-q').value.trim());
-  if(q.length>=2){
-    const mots = q.split(/\s+/);
-    L = L.filter(c=>mots.every(w=>c._rech.includes(w)));
+/* ---------- en-tête, progression, puces ---------- */
+function rendreTete(){
+  if(!DECL){
+    $('#nom').textContent = 'Déclaration annuelle de compétences';
+    $('#sous').textContent = 'Sélectionnez votre déclaration dans le tableau de la page.';
+    $('#statut').textContent = '…'; $('#statut').className = 'badge b-neutre'; $('#maj').textContent = '';
+  } else {
+    const ins = INSPECTEURS[DECL.Inspecteur], cam = CAMPAGNES[DECL.Campagne];
+    $('#nom').textContent = (ins ? ((ins.Prenom || '') + ' ' + (ins.Nom || '')).trim() : '') || DECL.Agent || ('Déclaration n°' + DECL.id);
+    const bouts = [];
+    if(cam) bouts.push(cam.Libelle || ('Campagne ' + (cam.Annee || '')));
+    if(ins && ins.Section) bouts.push('Section ' + ins.Section);
+    if(ins && ins.Corps) bouts.push(ins.Corps);
+    $('#sous').textContent = bouts.join(' · ');
+    const st = DECL.Statut || 'Non commencée';
+    $('#statut').textContent = st;
+    $('#statut').className = 'badge ' + ({'Brouillon':'b-brouillon','Soumise':'b-soumise','Validée':'b-validee'}[st] || 'b-neutre');
+    $('#maj').textContent = DECL.Date_maj ? 'Mise à jour le ' + new Date(DECL.Date_maj * 1000).toLocaleString('fr-FR', {dateStyle: 'short', timeStyle: 'short'}) : '';
   }
-  if(cible.nature==='T')
-    L = L.slice().sort((a,b)=>(a.Domaine==='IGD'?0:1)-(b.Domaine==='IGD'?0:1));
-  return L;
-}
-
-function filtrer(){
-  const L = candidats();
-  const q = $('#f-q').value.trim();
-  const pris = new Set([...SEL.T, ...SEL.P].filter(Boolean).map(s=>s.compId));
-  const box = $('#liste'); box.innerHTML='';
-  $('#m-nb').textContent = L.length + ' compétence' + (L.length>1?'s':'') + ' correspondante' + (L.length>1?'s':'');
-  if(!L.length){
-    box.appendChild(el('div','vide-msg','Aucune compétence ne correspond. Élargissez les filtres ou modifiez la recherche.'));
-    return;
-  }
-  const frag = document.createDocumentFragment();
-  L.slice(0,400).forEach(c=>{
-    const dejaPris = pris.has(c.id);
-    const d = el('div','item' + (dejaPris?' pris':''));
-    const l = el('div','l'); l.innerHTML = surligne(c.Libelle, q);
-    if(c.Domaine==='IGD') l.appendChild(el('span','tag','IGEDD'));
-    d.appendChild(l);
-    const p = el('div','c'); p.textContent = c._chemin; d.appendChild(p);
-    if(c.Description){ const dd = el('div','d');
-      dd.innerHTML = surligne(c.Description.slice(0,190) + (c.Description.length>190?'…':''), q);
-      d.appendChild(dd); }
-    if(dejaPris){ const t=el('div','c'); t.textContent='Déjà retenue'; d.appendChild(t); }
-    else d.onclick = ()=>retenir(c);
-    frag.appendChild(d);
+  let nbChoix = 0, nbComp = 0;
+  ['T', 'P'].forEach(n => {
+    const z = $('#pts-' + n); z.innerHTML = '';
+    for(let i = 0; i < MAX; i++){
+      const s = SEL[n][i];
+      const p = el('button', 'pt' + (s ? (complete(s) ? ' complete' : ' choisie') : ''));
+      p.type = 'button';
+      p.title = (n === 'T' ? 'Transversale ' : 'Particulière ') + (i + 1) + ' : ' + (s ? (complete(s) ? 'complète' : 'niveau ou appétence à indiquer') : 'à choisir');
+      p.setAttribute('aria-label', p.title);
+      p.onclick = () => { vue('decl'); const c = document.getElementById(s ? 'carte-' + n + i : 'bloc-' + n); if(c) c.scrollIntoView({block: 'center', behavior: 'smooth'}); };
+      z.appendChild(p);
+      if(s){ nbChoix++; if(complete(s)) nbComp++; }
+    }
   });
-  box.appendChild(frag);
-  if(L.length>400) box.appendChild(el('div','vide-msg','Seules les 400 premières sont affichées. Affinez la recherche.'));
+  const reste = nbChoix - nbComp;
+  const soumise = DECL && (DECL.Statut === 'Soumise' || DECL.Statut === 'Validée') && !modifie;
+  $('#prog-txt').innerHTML = nbComp === 6 ? (soumise ? '<b>Déclaration complète</b> et ' + DECL.Statut.toLowerCase() + '.' : '<b>Déclaration complète</b>, prête à être soumise.')
+    : '<b>' + nbChoix + ' compétence' + (nbChoix > 1 ? 's' : '') + ' sur 6</b>' + (reste ? ', ' + reste + ' à qualifier' : '');
+  $('#og-n').textContent = '(' + nbChoix + '/6)';
+}
+function majPuces(){
+  document.querySelectorAll('.puce').forEach(p => p.setAttribute('aria-pressed', p.dataset.f === UI.filtre ? 'true' : 'false'));
+  $('#pf-T').textContent = SEL.T.length + '/3'; $('#pf-P').textContent = SEL.P.length + '/3';
+  $('#pf-mes').textContent = (SEL.T.length + SEL.P.length) || '';
+}
+function rendreTout(){
+  $('#chargement').hidden = true;
+  rendreTete(); majPuces(); rendreArbre(); rendreDecl();
+  const actif = !!DECL && accesEcriture;
+  $('#b-enr').disabled = !actif; $('#b-soum').disabled = !actif;
+}
+function vue(v){
+  $('#corps').dataset.vue = v;
+  $('#og-explorer').setAttribute('aria-selected', v === 'explorer' ? 'true' : 'false');
+  $('#og-decl').setAttribute('aria-selected', v === 'decl' ? 'true' : 'false');
 }
 
-function retenir(c){
-  const {nature, index} = cible;
-  const s = {compId:c.id, niveau:'', appetence:'', precision:'', rowId:null};
-  if(index < SEL[nature].length) SEL[nature][index] = s; else SEL[nature].push(s);
-  fermer(); rendre(); marquer();
-}
+/* ---------- interactions ---------- */
+let tmrQ = null;
+$('#q').addEventListener('input', () => {
+  $('#q-vider').hidden = !$('#q').value;
+  clearTimeout(tmrQ); tmrQ = setTimeout(() => { UI.q = $('#q').value; $('#arbre').scrollTop = 0; rendreArbre(); }, 140);
+});
+$('#q').addEventListener('keydown', e => { if(e.key === 'Escape'){ $('#q').value = ''; UI.q = ''; $('#q-vider').hidden = true; rendreArbre(); } });
+$('#q-vider').onclick = () => { $('#q').value = ''; UI.q = ''; $('#q-vider').hidden = true; rendreArbre(); $('#q').focus(); };
+document.querySelectorAll('.puce').forEach(p => p.onclick = () => {
+  UI.filtre = (UI.filtre === p.dataset.f && p.dataset.f !== 'tout') ? 'tout' : p.dataset.f;
+  if(UI.filtre === 'T' || UI.filtre === 'P') UI.ouverts.add('n-' + UI.filtre);
+  majPuces(); $('#arbre').scrollTop = 0; rendreArbre();
+});
+$('#og-explorer').onclick = () => vue('explorer');
+$('#og-decl').onclick = () => vue('decl');
 
-/* cascades */
-$('#f-racine').title = "Secteur d'activité ou fonction. Le bloc IGEDD, en tête de liste, décrit le métier d'inspection générale.";
-$('#f-macro').title = "Macrocompétence : le grand domaine à l'intérieur du secteur choisi.";
-$('#f-coll').title = "Compétence collective : le regroupement fin, juste au-dessus des compétences déclarables.";
-$('#projet').title = AIDE.projet;
-$('#comm').title = AIDE.commentaire;
-$('#f-racine').onchange = ()=>{
-  const r = $('#f-racine').value;
-  const sm = $('#f-macro'); sm.innerHTML='<option value="">Toutes les macrocompétences</option>';
-  $('#f-coll').innerHTML='<option value="">Toutes les compétences collectives</option>';
-  if(r){
-    const ids = new Set(REF.comps.filter(c=>String(c.Racine)===r && codeNature(c)===cible.nature).map(c=>c.Macro));
-    Object.values(REF.macros).filter(m=>ids.has(m.id))
-      .sort((a,b)=>a.Libelle.localeCompare(b.Libelle,'fr'))
-      .forEach(m=>{ const o=el('option',null,m.Libelle); o.value=m.id; sm.appendChild(o); });
-  }
-  filtrer();
-};
-$('#f-macro').onchange = ()=>{
-  const m = $('#f-macro').value;
-  const sc = $('#f-coll'); sc.innerHTML='<option value="">Toutes les compétences collectives</option>';
-  if(m){
-    const ids = new Set(REF.comps.filter(c=>String(c.Macro)===m).map(c=>c.Collective));
-    Object.values(REF.colls).filter(k=>ids.has(k.id))
-      .sort((a,b)=>a.Libelle.localeCompare(b.Libelle,'fr'))
-      .forEach(k=>{ const o=el('option',null,k.Libelle); o.value=k.id; sc.appendChild(o); });
-  }
-  filtrer();
-};
-$('#f-coll').onchange = filtrer;
-let tmr=null;
-$('#f-q').oninput = ()=>{ clearTimeout(tmr); tmr=setTimeout(filtrer,140); };
-$('#m-fermer').onclick = fermer;
-$('#modale').onclick = e=>{ if(e.target.id==='modale') fermer(); };
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && cible) fermer(); });
-
-/* ---------- enregistrement ---------- */
-let modifie = false;
-function marquer(){ modifie = true; etat('Modifications non enregistrées.', ''); }
-function etat(msg, cls){ const e=$('#etat'); e.textContent=msg; e.className=cls||''; }
-
+/* ---------- enregistrement (logique inchangée) ---------- */
+function etat(msg, cls){ const e = $('#etat'); e.textContent = msg; e.className = cls || ''; }
 function controler(strict){
-  const pbs = [];
-  ['T','P'].forEach(n=>{
-    const lib = n==='T' ? 'transversale' : 'particulière';
-    const L = SEL[n].filter(Boolean);
+  const pbs = [], cibles = [];
+  ['T', 'P'].forEach(n => {
+    const lib = NOM_NATURE[n], L = SEL[n];
     const k = MAX - L.length;
-    if(strict && k > 0)
-      pbs.push('il manque ' + k + ' compétence' + (k>1?'s':'') + ' ' + lib + (k>1?'s':''));
-    L.forEach((s,i)=>{
-      if(strict && !s.niveau) pbs.push('niveau de maîtrise absent pour la ' + lib + ' n°' + (i+1));
-      if(strict && !s.appetence) pbs.push('appétence absente pour la ' + lib + ' n°' + (i+1));
+    if(strict && k > 0){ pbs.push('il manque ' + k + ' compétence' + (k > 1 ? 's' : '') + ' ' + lib + (k > 1 ? 's' : '')); cibles.push('bloc-' + n); }
+    L.forEach((s, i) => {
+      if(strict && !s.niveau){ pbs.push('niveau absent pour la ' + lib + ' n°' + (i + 1)); cibles.push('carte-' + n + i); }
+      if(strict && !s.appetence){ pbs.push('appétence absente pour la ' + lib + ' n°' + (i + 1)); cibles.push('carte-' + n + i); }
     });
   });
-  const ids = [...SEL.T, ...SEL.P].filter(Boolean).map(s=>s.compId);
+  const ids = [...SEL.T, ...SEL.P].map(s => s.compId);
   if(new Set(ids).size !== ids.length) pbs.push('une même compétence est retenue deux fois');
-  return pbs;
+  return {pbs, cibles};
 }
-
 async function enregistrer(soumettre){
   if(!DECL) return;
-  const pbs = controler(soumettre);
-  if(pbs.length){ etat('Impossible de soumettre : ' + pbs.join(' ; ') + '.', 'err'); return; }
-  etat('Enregistrement…','');
+  const {pbs, cibles} = controler(soumettre);
+  if(pbs.length){
+    etat('Impossible de soumettre : ' + pbs.join(' ; ') + '.', 'err');
+    vue('decl');
+    const c = cibles[0] && document.getElementById(cibles[0]);
+    if(c){ c.scrollIntoView({block: 'center', behavior: 'smooth'}); c.classList.remove('alerte-vive'); void c.offsetWidth; c.classList.add('alerte-vive'); }
+    return;
+  }
+  etat('Enregistrement…', '');
+  $('#b-enr').disabled = true; $('#b-soum').disabled = true;
   try{
-    const anciennes = colonnes(await grist.docApi.fetchTable('Declaration_Competences'))
-                      .filter(r=>r.Declaration === DECL.id).map(r=>r.id);
+    const anciennes = colonnes(await grist.docApi.fetchTable('Declaration_Competences')).filter(r => r.Declaration === DECL.id).map(r => r.id);
     const actions = [];
-    if(anciennes.length) actions.push(['BulkRemoveRecord','Declaration_Competences',anciennes]);
-
+    if(anciennes.length) actions.push(['BulkRemoveRecord', 'Declaration_Competences', anciennes]);
     const lignes = [];
-    ['T','P'].forEach(n=>SEL[n].filter(Boolean).forEach((s,i)=>lignes.push({s, rang:i+1})));
+    ['T', 'P'].forEach(n => SEL[n].forEach((s, i) => lignes.push({s, rang: i + 1})));
     if(lignes.length){
-      const now = Math.floor(Date.now()/1000);
-      actions.push(['BulkAddRecord','Declaration_Competences', lignes.map(()=>null), {
-        Declaration: lignes.map(()=>DECL.id),
-        Competence:  lignes.map(l=>l.s.compId),
-        Rang:        lignes.map(l=>l.rang),
-        Niveau:      lignes.map(l=>l.s.niveau||null),
-        Appetence:   lignes.map(l=>l.s.appetence||null),
-        Precision:   lignes.map(l=>l.s.precision||''),
-        Date_saisie: lignes.map(()=>now)
+      const now = Math.floor(Date.now() / 1000);
+      actions.push(['BulkAddRecord', 'Declaration_Competences', lignes.map(() => null), {
+        Declaration: lignes.map(() => DECL.id),
+        Competence:  lignes.map(l => l.s.compId),
+        Rang:        lignes.map(l => l.rang),
+        Niveau:      lignes.map(l => l.s.niveau || null),
+        Appetence:   lignes.map(l => l.s.appetence || null),
+        Precision:   lignes.map(l => l.s.precision || ''),
+        Date_saisie: lignes.map(() => now)
       }]);
     }
     const maj = {
-      Date_maj: Math.floor(Date.now()/1000),
-      Commentaire: $('#comm').value,
-      Projet_professionnel: $('#projet').value,
-      Statut: soumettre ? 'Soumise' : (DECL.Statut==='Validée' ? 'Validée' : 'Brouillon')
+      Date_maj: Math.floor(Date.now() / 1000),
+      Commentaire: DECL._comm || '',
+      Projet_professionnel: DECL._projet || '',
+      Statut: soumettre ? 'Soumise' : (DECL.Statut === 'Validée' ? 'Validée' : 'Brouillon')
     };
-    if(soumettre) maj.Date_soumission = Math.floor(Date.now()/1000);
-    actions.push(['UpdateRecord','Declarations',DECL.id,maj]);
-
+    if(soumettre) maj.Date_soumission = Math.floor(Date.now() / 1000);
+    actions.push(['UpdateRecord', 'Declarations', DECL.id, maj]);
     await grist.docApi.applyUserActions(actions);
     Object.assign(DECL, maj);
     modifie = false;
     etat(soumettre ? 'Déclaration soumise. Merci.' : 'Brouillon enregistré.', 'ok');
-    rendre();
+    rendreTout();
   }catch(e){
     console.error(e);
     etat('Échec de l’enregistrement : ' + (e && e.message ? e.message : e), 'err');
+    $('#b-enr').disabled = false; $('#b-soum').disabled = false;
   }
 }
-$('#b-enr').onclick = ()=>enregistrer(false);
-$('#b-soum').onclick = ()=>enregistrer(true);
-window.addEventListener('beforeunload', e=>{ if(modifie){ e.preventDefault(); e.returnValue=''; } });
-
-function installerAides(){
-  const paires = [['aide-T', AIDE.transversales, true], ['aide-P', AIDE.particulieres, true],
-                  ['aide-projet', AIDE.projet, true], ['aide-comm', AIDE.commentaire, true],
-                  ['aide-enr', AIDE.brouillon, false], ['aide-soum', AIDE.soumettre, false],
-                  ['aide-modale', AIDE.cascade, true], ['aide-q', AIDE.recherche, true]];
-  paires.forEach(([id, txt, bas]) => {
-    const cible = document.getElementById(id);
-    if(cible && !cible.firstChild) cible.appendChild(aide(txt, bas));
-  });
-}
-installerAides();
+$('#b-enr').onclick = () => enregistrer(false);
+$('#b-soum').onclick = () => enregistrer(true);
+window.addEventListener('beforeunload', e => { if(modifie){ e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- démarrage ---------- */
 let pret = false, enAttente = null;
-grist.ready({requiredAccess:'full'});
+grist.ready({requiredAccess: 'full'});
 grist.onRecord(async rec => {
   if(!pret){ enAttente = rec; return; }
   try{ await chargerDeclaration(rec); }
-  catch(e){ console.error(e); etat('Erreur de chargement : ' + e.message,'err'); }
+  catch(e){ console.error(e); etat('Erreur de chargement : ' + e.message, 'err'); }
 });
-(async ()=>{
+(async () => {
   try{
     await charger();
     pret = true;
-    if(enAttente) await chargerDeclaration(enAttente); else rendre();
+    if(enAttente) await chargerDeclaration(enAttente); else rendreTout();
   }catch(e){
     console.error(e);
-    $('#chargement').innerHTML = '<b style="color:#e1000f">Erreur de chargement du référentiel.</b><br>' +
-      esc(e && e.message ? e.message : String(e)) +
-      '<br><small>Vérifiez que le widget dispose de l’accès complet au document (menu du widget, « Accès complet au document »).</small>';
+    $('#chargement').innerHTML = '<div><b style="color:#e1000f">Erreur de chargement du référentiel.</b><br>' + esc(e && e.message ? e.message : String(e))
+      + '<br><small>Vérifiez que le widget dispose de l’accès complet au document (menu du widget, « Accès complet au document »).</small></div>';
   }
 })();
 </script>
